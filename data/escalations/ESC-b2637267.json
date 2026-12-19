@@ -1,0 +1,17 @@
+{
+  "ticket_id": "ESC-b2637267",
+  "created": "2026-12-12T06:47:08+00:00",
+  "query": "What does error E-4021 mean on my router?",
+  "history": [
+    "What does error E-4021 mean on my router?"
+  ],
+  "reason": "generation unavailable",
+  "pipeline": "v1",
+  "confidence": 0.7806536555290222,
+  "threshold": 0.7669,
+  "sources": [
+    "MAN-T01"
+  ],
+  "answer_mode": "extractive",
+  "answer": "Showing documentation excerpt — AI summary unavailable: \"Error code E-4021: The WAN port reports no physical link to the modem or ONT.\" [S1]"
+}

@@ -1,0 +1,95 @@
+{
+  "query": "how long are S50 cloud backups kept",
+  "versions": {
+    "v2": {
+      "pipeline_used": "v2",
+      "passed_gate": true,
+      "confidence": 4.926450729370117,
+      "threshold": 0.06,
+      "notes": [
+        "Conflict on 's50-backup-retention': WIKI-T14-A, WIKI-T14-B disagree at the same version and date."
+      ],
+      "sources": [
+        {
+          "doc_id": "WIKI-T14-A",
+          "score": 4.9265,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T14-B",
+          "score": 4.8418,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "REL-T30",
+          "score": -0.6971,
+          "version": "v5.2",
+          "published_date": "2025-06-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T30-OLD",
+          "score": -0.6986,
+          "version": "v4.0",
+          "published_date": "2023-01-15",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T16",
+          "score": -2.5213,
+          "version": "v3.1",
+          "published_date": "2024-10-19",
+          "promoted": false
+        }
+      ]
+    },
+    "v1": {
+      "pipeline_used": "v1",
+      "passed_gate": true,
+      "confidence": 0.7938494682312012,
+      "threshold": 0.7669,
+      "notes": [],
+      "sources": [
+        {
+          "doc_id": "WIKI-T14-B",
+          "score": 0.7938,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T14-A",
+          "score": 0.7925,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T11",
+          "score": 0.7263,
+          "version": "v3.1",
+          "published_date": "2024-10-04",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T16",
+          "score": 0.7024,
+          "version": "v3.1",
+          "published_date": "2024-10-19",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T30-OLD",
+          "score": 0.6951,
+          "version": "v4.0",
+          "published_date": "2023-01-15",
+          "promoted": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "live-openrouter",
+  "query": "what does E-4021 mean",
+  "chaos": [
+    "fail_dense"
+  ],
+  "answer_mode": "llm",
+  "answer": "Error E-4021 means the WAN link is down on the Northwind R200 Router. [S2] It indicates that the WAN port reports no physical link to the modem or ONT. [S2] If E-4021 is still shown after 5 minutes of following the troubleshooting steps, contact support with the serial number. [S2]",
+  "pipeline_used": "bm25_only",
+  "model_selected": "anthropic/claude-haiku-5.5",
+  "fallback_stage": "retrieval:v2=failed; retrieval:v1=failed",
+  "escalated": false,
+  "citations": [
+    "MAN-T01"
+  ],
+  "trace": [
+    {
+      "stage": "retrieval",
+      "step": "v2",
+      "status": "failed",
+      "detail": "SimulatedFailure: simulated dense index unavailable",
+      "ms": 0.40178999915951863
+    },
+    {
+      "stage": "retrieval",
+      "step": "v1",
+      "status": "failed",
+      "detail": "SimulatedFailure: simulated dense index unavailable",
+      "ms": 1.6456989997095661
+    },
+    {
+      "stage": "retrieval",
+      "step": "bm25_only",
+      "status": "ok",
+      "detail": "",
+      "ms": 1.3155730002836208
+    },
+    {
+      "stage": "router",
+      "step": "haiku",
+      "status": "ok",
+      "detail": "literal lookup of an error code, SKU or version",
+      "ms": 0.0
+    },
+    {
+      "stage": "generation",
+      "step": "haiku",
+      "status": "ok",
+      "detail": "",
+      "ms": 1889.7963469999013
+    }
+  ]
+}

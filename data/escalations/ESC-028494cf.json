@@ -1,0 +1,17 @@
+{
+  "ticket_id": "ESC-028494cf",
+  "created": "2026-12-12T06:32:39+00:00",
+  "query": "How many days does the Cloud Dashboard keep event history?",
+  "history": [
+    "How many days does the Cloud Dashboard keep event history?"
+  ],
+  "reason": "generation unavailable",
+  "pipeline": "v1",
+  "confidence": 0.8451801538467407,
+  "threshold": 0.7669,
+  "sources": [
+    "MAN-T30-OLD"
+  ],
+  "answer_mode": "extractive",
+  "answer": "Showing documentation excerpt — AI summary unavailable: \"Event history is kept for 60 days.\" [S1]"
+}

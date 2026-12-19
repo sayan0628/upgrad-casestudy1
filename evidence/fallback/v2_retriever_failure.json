@@ -1,0 +1,30 @@
+{
+  "mode": "live-openrouter",
+  "query": "what does E-4021 mean",
+  "chaos": [
+    "fail_retriever"
+  ],
+  "answer_mode": "refused",
+  "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+  "pipeline_used": "v1",
+  "model_selected": null,
+  "fallback_stage": "retrieval:v2=failed",
+  "escalated": true,
+  "citations": [],
+  "trace": [
+    {
+      "stage": "retrieval",
+      "step": "v2",
+      "status": "failed",
+      "detail": "SimulatedFailure: simulated retriever failure",
+      "ms": 0.44462499954533996
+    },
+    {
+      "stage": "retrieval",
+      "step": "v1",
+      "status": "ok",
+      "detail": "",
+      "ms": 12.686120000580559
+    }
+  ]
+}

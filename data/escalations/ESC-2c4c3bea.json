@@ -1,0 +1,15 @@
+{
+  "ticket_id": "ESC-2c4c3bea",
+  "created": "2026-12-12T06:37:29+00:00",
+  "query": "What is the warranty period for the NW-X900 in Brazil?",
+  "history": [
+    "What is the warranty period for the NW-X900 in Brazil?"
+  ],
+  "reason": "confidence 0.604 is below the threshold 0.767",
+  "pipeline": "v1",
+  "confidence": 0.603888988494873,
+  "threshold": 0.7669,
+  "sources": [],
+  "answer_mode": "refused",
+  "answer": ""
+}

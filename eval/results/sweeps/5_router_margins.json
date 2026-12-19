@@ -1,0 +1,17 @@
+{
+  "chosen": {
+    "low_margin_rerank": 0.3746,
+    "low_margin_cosine": 0.0075,
+    "rule": "25th percentile of tune top1-top2 margins"
+  },
+  "rerank_margin_quartiles": [
+    0.3746170401573181,
+    1.497831106185913,
+    5.244118928909302
+  ],
+  "cosine_margin_quartiles": [
+    0.007492572069168091,
+    0.02444419264793396,
+    0.048930391669273376
+  ]
+}

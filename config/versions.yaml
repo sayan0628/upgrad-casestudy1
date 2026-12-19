@@ -1,0 +1,80 @@
+# Pipeline registry for the Northwind support assistant (case study 1).
+#
+# Rules:
+# - `null` means "not yet locked". eval/sweep.py picks values on the TUNE split and writes
+#   them here. The loader refuses to run a pipeline while its required keys are null.
+# - Model slugs live only in `models`. Correct a slug here, never in code.
+# - The API key is never stored in this file. It is entered in the Streamlit UI.
+
+registry_version: 2
+default_pipeline: v2
+
+models:
+  sonnet:
+    label: Claude Sonnet 5.5
+    slug: anthropic/claude-sonnet-5.5     # complex, multi-hop, high-risk, low-margin queries
+  haiku:
+    label: Claude Haiku 5.5
+    slug: anthropic/claude-haiku-5.5      # simple and literal queries
+
+embedding:
+  dense_model: BAAI/bge-small-en-v1.5                 # fastembed, local ONNX
+  reranker_model: Xenova/ms-marco-MiniLM-L-6-v2       # fastembed cross-encoder, local ONNX
+
+chunking:
+  manual:                                # heading and procedure-step aware
+    min_tokens: 400
+    max_tokens: 400
+    overlap_ratio: 0.10
+  wiki:                                  # section based
+    min_tokens: 150
+    max_tokens: 300
+  ticket:                                # issue + resolution kept whole
+    max_tokens: null
+
+generation:
+  temperature: 0.1
+  max_tokens: 500
+  timeout_s: 20
+  context_budget_tokens: 1200            # total source text sent to the model
+  context_reserve_top1: 0.40             # ~40% of the budget reserved for the top source
+  history_turns: 3
+
+conflicts:
+  scope_top_n: 2                         # only conflict groups in the top-2 candidates are active
+
+fallback:
+  bm25_min_coverage: 0.5                 # BM25-only gate: share of query terms found in top chunk
+
+router:
+  low_margin_rerank: 0.3746  # top1-top2 reranker score below this -> Sonnet
+  low_margin_cosine: 0.0075  # top1-top2 cosine below this -> Sonnet
+
+pipelines:
+  v1:
+    description: Baseline. Dense retrieval only, top-k with a similarity cutoff, grounded generation.
+    retrieval: dense
+    rerank: false
+    top_k_context: 5
+    similarity_cutoff: 0
+    confidence_threshold: 0.7669  # cosine gate
+    conflict_detection: false
+  v2:
+    description: Improved. BM25 + dense fused with RRF, cross-encoder rerank, conflict and staleness policy.
+    retrieval: hybrid_rrf
+    rerank: true
+    bm25_top_n: 10
+    dense_top_n: 10
+    rrf_k: 60
+    fused_top_k: 10
+    top_k_context: 5
+    confidence_threshold: 0.06  # reranker-score gate
+    conflict_detection: true
+
+# Ablations used for the "where do the gains come from" table.
+ablations:
+  hybrid_no_rerank:
+    base: v2
+    override:
+      rerank: false
+      confidence_threshold: 0.7669  # tuned separately on the cosine scale

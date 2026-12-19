@@ -1,0 +1,88 @@
+{
+  "query": "how many days does the cloud dashboard keep event history",
+  "versions": {
+    "v2": {
+      "pipeline_used": "v2",
+      "passed_gate": true,
+      "confidence": 8.733741760253906,
+      "threshold": 0.06,
+      "notes": [
+        "Superseded source(s) MAN-T30-OLD ignored; using REL-T30 (v5.2, 2025-06-01)."
+      ],
+      "sources": [
+        {
+          "doc_id": "REL-T30",
+          "score": 8.6118,
+          "version": "v5.2",
+          "published_date": "2025-06-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "TKT-T30",
+          "score": 6.815,
+          "version": "v5.2",
+          "published_date": "2025-07-30",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T14-A",
+          "score": 1.4405,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T14-B",
+          "score": 1.2342,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        }
+      ]
+    },
+    "v1": {
+      "pipeline_used": "v1",
+      "passed_gate": true,
+      "confidence": 0.8478883504867554,
+      "threshold": 0.7669,
+      "notes": [],
+      "sources": [
+        {
+          "doc_id": "MAN-T30-OLD",
+          "score": 0.8479,
+          "version": "v4.0",
+          "published_date": "2023-01-15",
+          "promoted": false
+        },
+        {
+          "doc_id": "REL-T30",
+          "score": 0.8367,
+          "version": "v5.2",
+          "published_date": "2025-06-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "TKT-T30",
+          "score": 0.8283,
+          "version": "v5.2",
+          "published_date": "2025-07-30",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T14-A",
+          "score": 0.7154,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T14-B",
+          "score": 0.7083,
+          "version": "3.1",
+          "published_date": "2025-02-01",
+          "promoted": false
+        }
+      ]
+    }
+  }
+}

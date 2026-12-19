@@ -1,0 +1,45 @@
+{
+  "mode": "live-openrouter",
+  "decisions": [
+    {
+      "query": "what does E-4021 mean",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route": {
+        "model_key": "haiku",
+        "mode": "auto",
+        "reason": "literal lookup of an error code, SKU or version"
+      },
+      "answer_mode": "llm"
+    },
+    {
+      "query": "how do I factory reset my router",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route": {
+        "model_key": "sonnet",
+        "mode": "auto",
+        "reason": "high-risk procedure (factory reset, reset): needs the stronger model"
+      },
+      "answer_mode": "llm"
+    },
+    {
+      "query": "compare the S50 backup retention with the cloud event history and explain the difference",
+      "model_selected": null,
+      "route": {
+        "model_key": "sonnet",
+        "mode": "auto",
+        "reason": "multi-hop or comparison question"
+      },
+      "answer_mode": "extractive"
+    },
+    {
+      "query": "my router light is red and it says no link",
+      "model_selected": null,
+      "route": {
+        "model_key": "haiku",
+        "mode": "auto",
+        "reason": "simple paraphrase with clear retrieval"
+      },
+      "answer_mode": "extractive"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "chunking": {
+    "manual_max_tokens": 400,
+    "wiki_min_tokens": 150,
+    "wiki_max_tokens": 300,
+    "rule": "max tune recall@5, then precision@5, then smaller chunks"
+  },
+  "v1": {
+    "top_k_context": 5,
+    "similarity_cutoff": 0.0,
+    "rule": "smallest k whose recall@5 is within 0.01 of the best; then precision; then lower cutoff"
+  },
+  "v2": {
+    "rrf_k": 60,
+    "bm25_top_n": 10,
+    "dense_top_n": 10,
+    "fused_top_k": 10,
+    "top_k_context": 5,
+    "rule": "within 0.01 of best recall@5: highest precision@5, then smaller pool, then smaller context, then rrf_k nearest 60"
+  },
+  "thresholds": {
+    "v1": 0.7669,
+    "hybrid_no_rerank": 0.7669,
+    "v2": 0.06
+  },
+  "router": {
+    "low_margin_rerank": 0.3746,
+    "low_margin_cosine": 0.0075,
+    "rule": "25th percentile of tune top1-top2 margins"
+  }
+}

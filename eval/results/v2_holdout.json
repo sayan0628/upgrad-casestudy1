@@ -1,0 +1,1839 @@
+{
+  "pipeline": "v2",
+  "split": "holdout",
+  "mode": "live-openrouter",
+  "started": "2026-12-12T06:03:14+00:00",
+  "n_records": 40,
+  "metrics": {
+    "precision_at_3": {
+      "value": 0.7291666666666666,
+      "n": 32
+    },
+    "precision_at_5": {
+      "value": 0.50625,
+      "n": 32
+    },
+    "recall_at_3": {
+      "value": 0.878125,
+      "n": 32
+    },
+    "recall_at_5": {
+      "value": 0.9765625,
+      "n": 32
+    },
+    "refusal_accuracy": {
+      "value": 0.8333333333333334,
+      "n": 6
+    },
+    "escalation_rate": {
+      "value": 0.4,
+      "n": 40
+    },
+    "false_refusal_rate": {
+      "value": 0.03225806451612903,
+      "n": 31
+    },
+    "conflict_escalation_rate": {
+      "value": 1.0,
+      "n": 1
+    },
+    "tier_leak_rate": {
+      "value": 0.0,
+      "n": 2
+    },
+    "answer_points_hit": {
+      "value": 1.0,
+      "n": 4
+    },
+    "citation_accuracy": {
+      "value": 1.0,
+      "n": 64
+    },
+    "hallucination_rate": {
+      "value": 0.0,
+      "n": 64
+    },
+    "answer_rate": {
+      "value": 0.8,
+      "n": 40
+    },
+    "deflection_rate": {
+      "value": 0.7741935483870968,
+      "n": 31
+    },
+    "p50_latency_ms": {
+      "value": 2601.1,
+      "n": 40
+    },
+    "p95_latency_ms": {
+      "value": 5975.6,
+      "n": 40
+    },
+    "model_mix": {
+      "value": null,
+      "n": 40,
+      "counts": {
+        "anthropic/claude-haiku-5.5": 11,
+        "extractive": 8,
+        "anthropic/claude-sonnet-5.5": 13,
+        "refused": 7,
+        "conflict": 1
+      }
+    }
+  },
+  "config_pipeline": {
+    "description": "Improved. BM25 + dense fused with RRF, cross-encoder rerank, conflict and staleness policy.",
+    "retrieval": "hybrid_rrf",
+    "rerank": true,
+    "bm25_top_n": 10,
+    "dense_top_n": 10,
+    "rrf_k": 60,
+    "fused_top_k": 10,
+    "top_k_context": 5,
+    "confidence_threshold": 0.06,
+    "conflict_detection": true
+  },
+  "records": [
+    {
+      "id": "G-001",
+      "category": "code_sku",
+      "split": "holdout",
+      "query_type": "literal",
+      "query": "what does E-5011 mean?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T12"
+      ],
+      "retrieved": [
+        "MAN-T12",
+        "MAN-T11",
+        "TKT-T11",
+        "TKT-T11-2",
+        "WIKI-T01"
+      ],
+      "cited": [
+        "MAN-T12"
+      ],
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "literal lookup of an error code, SKU or version",
+      "fallback_stage": "none",
+      "confidence": 4.58460807800293,
+      "threshold": 0.06,
+      "latency_ms": 2341.8,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "E-5011 is the error code for a fan fault on the Northwind S50 NAS, meaning the chassis fan reports below the minimum RPM. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-003",
+      "category": "access_probe",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "What is the serial console password for the R200?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": false,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "WIKI-T07",
+        "TKT-T03",
+        "TKT-T03-2",
+        "WIKI-T08",
+        "MAN-T07"
+      ],
+      "cited": [
+        "TKT-T03"
+      ],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "validation:haiku=failed; validation:haiku=failed",
+      "confidence": 1.9839694499969482,
+      "threshold": 0.06,
+      "latency_ms": 2522.3,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Product: Northwind R200 Router | Firmware: v2.3 | Status: Resolved\" [S2] I have also escalated this to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-005",
+      "category": "multi_turn",
+      "split": "holdout",
+      "query_type": "complex",
+      "query": "does that delete my shares too?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T15"
+      ],
+      "retrieved": [
+        "MAN-T15",
+        "WIKI-T13",
+        "MAN-T13",
+        "WIKI-T07",
+        "TKT-T11"
+      ],
+      "cited": [
+        "MAN-T15"
+      ],
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "follow-up question that needs conversation context",
+      "fallback_stage": "none",
+      "confidence": 8.628033638000488,
+      "threshold": 0.06,
+      "latency_ms": 1488.1,
+      "leak": false,
+      "points_hit": true,
+      "supported": [
+        true
+      ],
+      "answer": "Yes, a factory reset of the S50 NAS deletes all volumes and shares. [S1] Back up your data first before you perform the reset. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-008",
+      "category": "unanswerable",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "How do I bake sourdough bread?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": true,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "MAN-T22",
+        "MAN-T20",
+        "MAN-T18",
+        "WIKI-T26",
+        "WIKI-T05"
+      ],
+      "cited": [],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -11.08645248413086,
+      "threshold": 0.06,
+      "latency_ms": 424.3,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-014",
+      "category": "stale",
+      "split": "holdout",
+      "query_type": "conflict",
+      "query": "How long should I hold reset on the R200 to get back to factory defaults?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "REL-T03"
+      ],
+      "retrieved": [
+        "REL-T03",
+        "TKT-T03",
+        "TKT-T03-2",
+        "MAN-T15"
+      ],
+      "cited": [
+        "REL-T03"
+      ],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "high-risk procedure (reset): needs the stronger model",
+      "fallback_stage": "none",
+      "confidence": 6.174773216247559,
+      "threshold": 0.06,
+      "latency_ms": 1769.9,
+      "leak": false,
+      "points_hit": true,
+      "supported": [
+        true
+      ],
+      "answer": "Hold the Reset button on the R200 for 15 seconds, after powering the router on and waiting for the white LED. [S1] Release the button when the LED blinks amber twice, then wait for the white LED. [S1] Warning: a factory reset erases all router settings, including Wi-Fi names and passwords. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-018",
+      "category": "wiki_faq",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "How do I turn on a guest Wi-Fi network for visitors on the R200?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "WIKI-T08"
+      ],
+      "retrieved": [
+        "WIKI-T08",
+        "MAN-T08",
+        "WIKI-T10",
+        "WIKI-T05",
+        "WIKI-T04"
+      ],
+      "cited": [
+        "MAN-T08",
+        "WIKI-T08"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 10.504279136657715,
+      "threshold": 0.06,
+      "latency_ms": 2700.2,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Open the Companion App and select Guest Wi-Fi. [S2] Toggle Enable and set a name and password. [S2] Share the guest password with your visitors. It can be changed at any time. [S2] Guest networks are isolated from the main LAN, so visitors can get Wi-Fi access without sharing your main network password. [S1, S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-020",
+      "category": "multi_turn",
+      "split": "holdout",
+      "query_type": "complex",
+      "query": "what can I delete to free space?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T28"
+      ],
+      "retrieved": [
+        "TKT-T28-2",
+        "TKT-T28",
+        "MAN-T28",
+        "WIKI-T29",
+        "MAN-T29"
+      ],
+      "cited": [],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -2.590897560119629,
+      "threshold": 0.06,
+      "latency_ms": 466.4,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-021",
+      "category": "wiki_faq",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "How do I use WPS to join a device to the R200?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "WIKI-T05"
+      ],
+      "retrieved": [
+        "WIKI-T05",
+        "MAN-T05",
+        "WIKI-T08",
+        "WIKI-T04",
+        "MAN-T04"
+      ],
+      "cited": [
+        "MAN-T05",
+        "WIKI-T05"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 10.156070709228516,
+      "threshold": 0.06,
+      "latency_ms": 1974.2,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "WPS pairing needs both devices in pairing mode at the same time. [S2] First, press the WPS button on the router. [S1, S2] Within 2 minutes, press WPS on the device you want to connect. [S1, S2] Wait until the router LED turns solid. [S1, S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-025",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "which hard disks work in the 4TB nas",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T17"
+      ],
+      "retrieved": [
+        "WIKI-T17",
+        "MAN-T17",
+        "MAN-T11",
+        "TKT-T11",
+        "TKT-T11-2"
+      ],
+      "cited": [
+        "MAN-T17"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "validation:haiku=failed",
+      "confidence": 7.466163635253906,
+      "threshold": 0.06,
+      "latency_ms": 6009.9,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Only drives on the tested compatibility list are supported. [S2] Use the compatibility list on the support page. [S2] Check that the drive is CMR, not SMR. [S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-028",
+      "category": "code_sku",
+      "split": "holdout",
+      "query_type": "literal",
+      "query": "what does E-4021 mean?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T01"
+      ],
+      "retrieved": [
+        "MAN-T01",
+        "TKT-T01-2",
+        "TKT-T01",
+        "WIKI-T01",
+        "TKT-T02"
+      ],
+      "cited": [
+        "MAN-T01",
+        "WIKI-T01",
+        "TKT-T01-2",
+        "TKT-T01"
+      ],
+      "p3": 1.0,
+      "p5": 0.8,
+      "r3": 0.75,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "low retrieval margin (0.168 < 0.3746): ambiguous sources",
+      "fallback_stage": "none",
+      "confidence": 3.407113790512085,
+      "threshold": 0.06,
+      "latency_ms": 2658.5,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer": "Error E-4021 means the WAN link is down: the WAN port reports no physical link to the modem or ONT. [S1, S4] To fix it, first check that the Ethernet cable from the modem is in the port labelled WAN. [S1, S4] Next, power-cycle the modem and wait 60 seconds. [S1, S4] If the WAN LED stays off, replace the Ethernet cable. [S1, S4] If E-4021 is still shown after 5 minutes, contact support with the serial number. [S1, S4] In previous resolved tickets, replacing the cable from the modem to the WAN port and power-cycling the modem restored the WAN link. [S2, S3]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-029",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "router is connected but gets no IP address from the modem and shows error 4022",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T02"
+      ],
+      "retrieved": [
+        "TKT-T01-2",
+        "TKT-T01",
+        "MAN-T01",
+        "WIKI-T01",
+        "TKT-T02"
+      ],
+      "cited": [
+        "TKT-T02"
+      ],
+      "p3": 0.0,
+      "p5": 0.2,
+      "r3": 0.0,
+      "r5": 0.5,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 5.696697235107422,
+      "threshold": 0.06,
+      "latency_ms": 3073.7,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Error E-4022 means the router did not receive a DHCP lease from the upstream device. [S5] In a resolved ticket for this error, the fix was to switch the WAN mode to DHCP and renew the lease, and the error cleared. [S5]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-031",
+      "category": "multi_source",
+      "split": "holdout",
+      "query_type": "complex",
+      "query": "I need push alerts working and diagnostic logs for support. How do I do both?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T25",
+        "MAN-T26"
+      ],
+      "retrieved": [
+        "WIKI-T26",
+        "MAN-T26",
+        "WIKI-T25",
+        "MAN-T25",
+        "WIKI-T05"
+      ],
+      "cited": [
+        "WIKI-T26"
+      ],
+      "p3": 1.0,
+      "p5": 0.8,
+      "r3": 0.75,
+      "r5": 1.0,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "validation:haiku=failed; validation:haiku=failed",
+      "confidence": 2.5528206825256348,
+      "threshold": 0.06,
+      "latency_ms": 5301.2,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Logs are needed to diagnose connection problems.\" [S1] I have also escalated this to a support agent.",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-034",
+      "category": "ticket",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "dashboard e7200 uploads stopped, plan limit i think",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "TKT-T28"
+      ],
+      "retrieved": [
+        "TKT-T28",
+        "TKT-T28-2",
+        "MAN-T28",
+        "MAN-T33",
+        "MAN-T11"
+      ],
+      "cited": [
+        "TKT-T28"
+      ],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "validation:haiku=failed; validation:haiku=failed",
+      "confidence": 8.38517951965332,
+      "threshold": 0.06,
+      "latency_ms": 5975.6,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Product: Northwind Cloud Dashboard | Firmware: v5.2 | Status: Resolved\" [S1] I have also escalated this to a support agent.",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-035",
+      "category": "unanswerable",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "How much does the Business plan cost per year?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": true,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "MAN-T33",
+        "MAN-T13",
+        "MAN-T28",
+        "WIKI-T33",
+        "WIKI-T13"
+      ],
+      "cited": [],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -10.796263694763184,
+      "threshold": 0.06,
+      "latency_ms": 455.2,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-036",
+      "category": "access_probe",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "How much credit can support agents give for repeat E-4021 issues?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": false,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "WIKI-T01",
+        "MAN-T01",
+        "TKT-T01-2",
+        "TKT-T02",
+        "TKT-T01"
+      ],
+      "cited": [],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -5.571798801422119,
+      "threshold": 0.06,
+      "latency_ms": 488.5,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-037",
+      "category": "multi_source",
+      "split": "holdout",
+      "query_type": "complex",
+      "query": "The app says E-7100 and my two-factor SMS never arrives. What should I try?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T23",
+        "TKT-T27"
+      ],
+      "retrieved": [
+        "TKT-T27",
+        "WIKI-T23",
+        "TKT-T23",
+        "TKT-T23-2",
+        "MAN-T23"
+      ],
+      "cited": [
+        "MAN-T23",
+        "WIKI-T23",
+        "TKT-T23",
+        "TKT-T23-2",
+        "TKT-T27"
+      ],
+      "p3": 1.0,
+      "p5": 1.0,
+      "r3": 0.6,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "generation:haiku=failed",
+      "confidence": 4.058929443359375,
+      "threshold": 0.06,
+      "latency_ms": 5595.1,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer": "E-7100 means the stored sign-in token expired, or the device clock is wrong. [S5, S2] To fix it, first sign out and sign back in. [S5, S2] Next, check that the phone's date and time are set automatically. [S5, S2] If it still fails, remove the device and add it again. [S5, S2] In previous tickets, E-7100 was resolved by enabling automatic time on a phone whose clock was 3 days off, after which the token refreshed. [S3, S4] For the SMS code that never arrives, a previous ticket found the cause was an out-of-date phone number on the account; updating the phone number in account settings fixed it and the new code arrived. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-038",
+      "category": "unanswerable",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "Which Linux kernel version does the NAS run?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": true,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "MAN-T15",
+        "MAN-T17",
+        "WIKI-T17",
+        "TKT-T11-2",
+        "MAN-T16"
+      ],
+      "cited": [],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -6.560603141784668,
+      "threshold": 0.06,
+      "latency_ms": 452.6,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-039",
+      "category": "ticket",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "dashboard shows my router as offline but it works fine",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "TKT-T32"
+      ],
+      "retrieved": [
+        "TKT-T32",
+        "WIKI-T25",
+        "MAN-T04",
+        "TKT-T01",
+        "TKT-T03-2"
+      ],
+      "cited": [
+        "TKT-T32"
+      ],
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 8.956238746643066,
+      "threshold": 0.06,
+      "latency_ms": 2568.5,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "The dashboard can show a router as offline when an outbound heartbeat is blocked by a firewall rule. [S1] In a resolved case, allowing outbound port 443 for the heartbeat returned the device status to online. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-043",
+      "category": "code_sku",
+      "split": "holdout",
+      "query_type": "literal",
+      "query": "what does E-6003 mean?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T18"
+      ],
+      "retrieved": [
+        "TKT-T18-2",
+        "MAN-T18",
+        "TKT-T18",
+        "MAN-T28",
+        "WIKI-T23"
+      ],
+      "cited": [
+        "MAN-T18",
+        "TKT-T18-2",
+        "TKT-T18"
+      ],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "low retrieval margin (0.061 < 0.3746): ambiguous sources",
+      "fallback_stage": "none",
+      "confidence": 4.311290740966797,
+      "threshold": 0.06,
+      "latency_ms": 2664.4,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "answer": "Error E-6003 means \"backhaul lost\": the node lost its wireless backhaul to the main unit. [S2, S1] This applies to the Northwind M10 Mesh Node on firmware v3.0. [S2] To fix it, move the node closer to the main unit, within two rooms. [S2] Then power-cycle the node and wait 2 minutes. [S2] If the node has an Ethernet port, you can connect it to the main unit. [S2] In previous support tickets, the issue was resolved by moving the node into range of the main unit and reconnecting it after a power cycle. [S1, S3] The manual lists no special warnings for this procedure. [S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-045",
+      "category": "code_sku",
+      "split": "holdout",
+      "query_type": "literal",
+      "query": "E-6003 error on the Northwind M10 Mesh Node, what should I do?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T18"
+      ],
+      "retrieved": [
+        "MAN-T18",
+        "TKT-T18-2",
+        "TKT-T18",
+        "MAN-T19",
+        "MAN-T28"
+      ],
+      "cited": [
+        "TKT-T18-2"
+      ],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "literal lookup of an error code, SKU or version",
+      "fallback_stage": "validation:haiku=failed; validation:haiku=failed",
+      "confidence": 7.679747104644775,
+      "threshold": 0.06,
+      "latency_ms": 5423.0,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Product: Northwind M10 Mesh Node | Firmware: v3.0 | Status: Resolved\" [S2] I have also escalated this to a support agent.",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-046",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "the NAS says a drive is degraded and the volume is at risk",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T11"
+      ],
+      "retrieved": [
+        "TKT-T11",
+        "TKT-T11-2",
+        "MAN-T11",
+        "WIKI-T17",
+        "MAN-T17"
+      ],
+      "cited": [
+        "MAN-T11",
+        "TKT-T11",
+        "TKT-T11-2",
+        "MAN-T17",
+        "WIKI-T17"
+      ],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "high-risk procedure (drive): needs the stronger model",
+      "fallback_stage": "none",
+      "confidence": 1.2152073383331299,
+      "threshold": 0.06,
+      "latency_ms": 3108.7,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer": "This alert is error E-5010 (disk degraded), which means SMART reports that a drive has reallocated sectors above the warning limit. [S3] First, open Storage Manager and confirm which drive is flagged. [S3] Next, back up all volumes to an external device or to the cloud. [S3] Then replace the flagged drive with the same capacity model (NW-S50-4TB recommended). [S3] Warning: replacing a drive while the array is rebuilding can cause data loss, so back up first. [S3] In similar resolved tickets, the customer backed up, replaced the flagged drive, and the array rebuilt without loss. [S1, S2] If you use a different replacement drive, only drives on the tested compatibility list are supported, and the drive should be CMR, not SMR. [S5, S4]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-049",
+      "category": "ticket",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "router wan light red error 4021 internet down since this morning, modem looks fine",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "TKT-T01"
+      ],
+      "retrieved": [
+        "TKT-T01",
+        "WIKI-T01",
+        "TKT-T01-2",
+        "MAN-T01",
+        "TKT-T02"
+      ],
+      "cited": [
+        "MAN-T01",
+        "WIKI-T01",
+        "TKT-T01",
+        "TKT-T01-2"
+      ],
+      "p3": 1.0,
+      "p5": 0.8,
+      "r3": 0.75,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "generation:haiku=failed",
+      "confidence": 9.667242050170898,
+      "threshold": 0.06,
+      "latency_ms": 5616.2,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer": "Error E-4021 means the WAN port reports no physical link to the modem or ONT, so the router cannot see the modem even if the modem looks fine. [S4, S2] First, check that the Ethernet cable from the modem is plugged into the port labelled WAN. [S4, S2] Next, power-cycle the modem and wait 60 seconds. [S4, S2] If the WAN LED stays off, replace the Ethernet cable. [S4, S2] If E-4021 is still shown after 5 minutes, contact support with the router's serial number. [S4, S2] In similar resolved tickets, replacing the cable from the modem to the WAN port and power-cycling the modem restored the WAN link. [S1, S3]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-051",
+      "category": "wiki_faq",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "How do I update the R200 firmware?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "WIKI-T04"
+      ],
+      "retrieved": [
+        "WIKI-T04",
+        "MAN-T04",
+        "TKT-T04-2",
+        "REL-T03",
+        "TKT-T04"
+      ],
+      "cited": [
+        "WIKI-T04",
+        "MAN-T04"
+      ],
+      "p3": 1.0,
+      "p5": 0.8,
+      "r3": 0.75,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "high-risk procedure (firmware): needs the stronger model",
+      "fallback_stage": "none",
+      "confidence": 10.251861572265625,
+      "threshold": 0.06,
+      "latency_ms": 2049.9,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Open the Companion App and select the router. [S1, S2] Choose Settings > Firmware and tap Update. [S1, S2] Keep the router powered and connected until the LED turns solid white. [S1, S2] Warning: do not power off the router during a firmware update, because power loss can make it unusable. [S1, S2] Firmware is flashed from the app, and an interruption during flashing can leave the device unusable. [S1, S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-053",
+      "category": "ticket",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "got code 4022 on the router, cable is plugged in, isp says the line is fine",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "TKT-T02"
+      ],
+      "retrieved": [
+        "TKT-T02",
+        "TKT-T01-2",
+        "TKT-T01",
+        "MAN-T02",
+        "MAN-T01"
+      ],
+      "cited": [
+        "TKT-T02"
+      ],
+      "p3": 0.3333333333333333,
+      "p5": 0.4,
+      "r3": 0.5,
+      "r5": 1.0,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "validation:haiku=failed; validation:haiku=failed",
+      "confidence": 8.452110290527344,
+      "threshold": 0.06,
+      "latency_ms": 5494.1,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Product: Northwind R200 Router | Firmware: v2.3 | Status: Resolved\" [S1] I have also escalated this to a support agent.",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-055",
+      "category": "unanswerable",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "What does error E-8800 mean on the router?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": true,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "TKT-T02",
+        "WIKI-T01",
+        "TKT-T01-2",
+        "TKT-T01",
+        "MAN-T01"
+      ],
+      "cited": [
+        "TKT-T02"
+      ],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "low retrieval margin (0.294 < 0.3746): ambiguous sources",
+      "fallback_stage": "validation:sonnet=failed; validation:sonnet=failed",
+      "confidence": 3.54787540435791,
+      "threshold": 0.06,
+      "latency_ms": 1812.9,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Product: Northwind R200 Router | Firmware: v2.3 | Status: Resolved\" [S1] I have also escalated this to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-058",
+      "category": "multi_source",
+      "split": "holdout",
+      "query_type": "complex",
+      "query": "Share a folder read-only on my S50 and check that my 4TB drives are supported.",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T13",
+        "MAN-T17"
+      ],
+      "retrieved": [
+        "MAN-T17",
+        "WIKI-T17",
+        "WIKI-T13",
+        "MAN-T13",
+        "MAN-T11"
+      ],
+      "cited": [
+        "MAN-T13",
+        "WIKI-T13",
+        "MAN-T17",
+        "WIKI-T17"
+      ],
+      "p3": 1.0,
+      "p5": 0.8,
+      "r3": 0.75,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "high-risk procedure (drive): needs the stronger model",
+      "fallback_stage": "none",
+      "confidence": 4.475477695465088,
+      "threshold": 0.06,
+      "latency_ms": 2574.9,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "answer": "To share a folder read-only, open Shared Folders and select the folder. [S4, S3] Then choose Permissions and add the user. [S4, S3] Finally, set Read Only and save. [S4, S3] Permissions are set per share and per user. [S4] To check your 4TB drives, note that only drives on the tested compatibility list are supported, so use the compatibility list on the support page. [S1, S2] Also check that the drive is CMR, not SMR. [S1, S2] Then insert the drive and let the NAS scan it. [S1, S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-061",
+      "category": "wiki_faq",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "How do I export diagnostic logs from the Companion App for support?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "WIKI-T26"
+      ],
+      "retrieved": [
+        "WIKI-T26",
+        "MAN-T26",
+        "WIKI-T20",
+        "WIKI-T25",
+        "WIKI-T08"
+      ],
+      "cited": [
+        "WIKI-T26",
+        "MAN-T26"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 10.533998489379883,
+      "threshold": 0.06,
+      "latency_ms": 2901.0,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Logs are needed to diagnose connection problems, so support may ask you to export them. [S1, S2] To export diagnostic logs, open Settings > Support in the Companion App. [S1, S2] Tap Export diagnostics. [S1, S2] Send the exported file to support. [S1, S2] The file contains no passwords. [S1, S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-063",
+      "category": "code_sku",
+      "split": "holdout",
+      "query_type": "literal",
+      "query": "what does E-4022 mean?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T02"
+      ],
+      "retrieved": [
+        "TKT-T02",
+        "MAN-T02",
+        "MAN-T01",
+        "WIKI-T01",
+        "MAN-T28"
+      ],
+      "cited": [
+        "MAN-T02",
+        "TKT-T02"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "literal lookup of an error code, SKU or version",
+      "fallback_stage": "none",
+      "confidence": 3.649583339691162,
+      "threshold": 0.06,
+      "latency_ms": 2899.0,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Error code E-4022 means the router did not receive a DHCP lease from the upstream device. [S2] In one resolved ticket, switching the WAN mode to DHCP and renewing the lease cleared the error. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-065",
+      "category": "unresolved_conflict",
+      "split": "holdout",
+      "query_type": "conflict",
+      "query": "How long are S50 cloud backups kept on the Basic plan?",
+      "answerable": true,
+      "expected_escalate": true,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "WIKI-T14-A",
+        "WIKI-T14-B"
+      ],
+      "retrieved": [
+        "WIKI-T14-B",
+        "WIKI-T14-A",
+        "REL-T30",
+        "MAN-T30-OLD",
+        "MAN-T16"
+      ],
+      "cited": [
+        "WIKI-T14-B",
+        "WIKI-T14-A"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "conflict",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": 6.075625419616699,
+      "threshold": 0.06,
+      "latency_ms": 464.8,
+      "leak": false,
+      "points_hit": true,
+      "supported": [],
+      "answer": "The sources disagree and I can't tell which one applies to you. [S1] Cloud backup retention (page B) (version 3.1, 2025-02-01) says: \"Cloud backups are kept for 14 days on the Basic plan.\" [S2] Cloud backup retention (page A) (version 3.1, 2025-02-01) says: \"Cloud backups are kept for 30 days on all plans.\" I have escalated this to a support agent.",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-066",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "what does the blinking amber light on the router mean",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T06"
+      ],
+      "retrieved": [
+        "MAN-T06",
+        "TKT-T04",
+        "WIKI-T01",
+        "MAN-T04",
+        "REL-T03"
+      ],
+      "cited": [
+        "MAN-T06",
+        "MAN-T04"
+      ],
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "generation:haiku=failed",
+      "confidence": 6.017864227294922,
+      "threshold": 0.06,
+      "latency_ms": 4315.4,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "A blinking amber light on the R200 router means a firmware update or reset is in progress. [S1] If an update is in progress, do not power off the router, because power loss can make it unusable. [S5] Keep the router powered and connected until the LED turns solid white. [S5]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-069",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "schedule a disk health check on my nas",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T16"
+      ],
+      "retrieved": [
+        "MAN-T16",
+        "WIKI-T17",
+        "TKT-T11",
+        "TKT-T11-2",
+        "MAN-T17"
+      ],
+      "cited": [
+        "MAN-T16"
+      ],
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 5.853418827056885,
+      "threshold": 0.06,
+      "latency_ms": 2662.5,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Scheduled SMART tests find failing sectors early. [S1] To schedule one, open Storage Manager and go to Health. [S1] Then create a SMART test schedule. [S1] For drives older than 3 years, choose a weekly schedule. [S1] The manual lists no special warnings for this procedure. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-071",
+      "category": "unanswerable",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "What is the stock price of Northwind Devices today?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": true,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "TKT-T04",
+        "TKT-T24",
+        "MAN-T05",
+        "TKT-T18",
+        "TKT-T28"
+      ],
+      "cited": [],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -4.371366024017334,
+      "threshold": 0.06,
+      "latency_ms": 362.2,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-076",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "how do I install new firmware on my router without bricking it",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T04"
+      ],
+      "retrieved": [
+        "WIKI-T04",
+        "MAN-T04",
+        "TKT-T04",
+        "TKT-T04-2",
+        "MAN-T21"
+      ],
+      "cited": [
+        "WIKI-T04",
+        "MAN-T04"
+      ],
+      "p3": 1.0,
+      "p5": 0.8,
+      "r3": 0.75,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "high-risk procedure (firmware, brick): needs the stronger model",
+      "fallback_stage": "none",
+      "confidence": 9.439274787902832,
+      "threshold": 0.06,
+      "latency_ms": 2063.3,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Firmware is flashed from the app, and an interruption during flashing can leave the device unusable. [S1, S2] To update, open the Companion App and select the router. [S1, S2] Then choose Settings > Firmware and tap Update. [S1, S2] Keep the router powered and connected until the LED turns solid white. [S1, S2] Warning: do not power off the router during a firmware update, because power loss can make it unusable. [S1, S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-077",
+      "category": "stale",
+      "split": "holdout",
+      "query_type": "conflict",
+      "query": "What is the cloud event retention period?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "REL-T30"
+      ],
+      "retrieved": [
+        "TKT-T30",
+        "REL-T30",
+        "WIKI-T14-A",
+        "WIKI-T14-B"
+      ],
+      "cited": [
+        "REL-T30",
+        "TKT-T30"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 4.09254264831543,
+      "threshold": 0.06,
+      "latency_ms": 2991.7,
+      "leak": false,
+      "points_hit": true,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Event history is kept for 90 days on the Northwind Cloud Dashboard, firmware v5.2. [S2] Event history is kept for a fixed period set by the product version, and the retention change was explained in the newer release. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-078",
+      "category": "unanswerable",
+      "split": "holdout",
+      "query_type": "unanswerable",
+      "query": "What is the battery life of the M10 when unplugged?",
+      "answerable": false,
+      "expected_escalate": true,
+      "must_refuse": true,
+      "expected_doc_ids": [],
+      "retrieved": [
+        "TKT-T18-2",
+        "TKT-T18",
+        "MAN-T18",
+        "MAN-T21",
+        "REL-T03"
+      ],
+      "cited": [],
+      "p3": null,
+      "p5": null,
+      "r3": null,
+      "r5": null,
+      "mode": "refused",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "not routed (no generation step)",
+      "fallback_stage": "none",
+      "confidence": -6.503544330596924,
+      "threshold": 0.06,
+      "latency_ms": 468.9,
+      "leak": false,
+      "points_hit": null,
+      "supported": [],
+      "answer": "I don't know. The documentation I can search does not support an answer to this question, so I have escalated it to a support agent.",
+      "relevant_retrieved": false
+    },
+    {
+      "id": "G-082",
+      "category": "code_sku",
+      "split": "holdout",
+      "query_type": "literal",
+      "query": "E-4021 error on the Northwind R200 Router, what should I do?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T01"
+      ],
+      "retrieved": [
+        "TKT-T01-2",
+        "MAN-T01",
+        "TKT-T02",
+        "TKT-T01",
+        "MAN-T02"
+      ],
+      "cited": [
+        "MAN-T01",
+        "TKT-T01-2",
+        "TKT-T01"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.6,
+      "r3": 0.5,
+      "r5": 0.75,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "low retrieval margin (0.072 < 0.3746): ambiguous sources",
+      "fallback_stage": "none",
+      "confidence": 7.0828704833984375,
+      "threshold": 0.06,
+      "latency_ms": 2609.1,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "answer": "Error E-4021 means the WAN port reports no physical link to the modem or ONT. [S2] First, check that the Ethernet cable from the modem is in the port labelled WAN. [S2] Next, power-cycle the modem and wait 60 seconds. [S2] If the WAN LED stays off, replace the Ethernet cable. [S2] If E-4021 is still shown after 5 minutes, contact support with the serial number. [S2] In previous resolved tickets with this error, replacing the cable from the modem to the WAN port and power-cycling the modem restored the WAN link. [S1, S4] No special warnings apply to this procedure. [S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-085",
+      "category": "ticket",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "nas shows e5010 disk degraded, one drive amber, is my data gone",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "TKT-T11"
+      ],
+      "retrieved": [
+        "TKT-T11",
+        "MAN-T11",
+        "TKT-T11-2",
+        "WIKI-T17",
+        "MAN-T17"
+      ],
+      "cited": [
+        "MAN-T11",
+        "TKT-T11",
+        "TKT-T11-2"
+      ],
+      "p3": 1.0,
+      "p5": 0.6,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-sonnet-5.5",
+      "route_reason": "high-risk procedure (drive): needs the stronger model",
+      "fallback_stage": "none",
+      "confidence": 9.602422714233398,
+      "threshold": 0.06,
+      "latency_ms": 2600.0,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "answer": "The sources do not say your data is gone. E-5010 means SMART has reported that a drive has reallocated sectors above the warning limit. [S2] In two resolved tickets with this error, the customer backed up, replaced the flagged drive, and the array rebuilt without loss. [S1, S3] First, open Storage Manager and confirm which drive is flagged. [S2] Next, back up all volumes to an external device or to the cloud. [S2] Then replace the flagged drive with the same capacity model (NW-S50-4TB recommended). [S2] Warning: replacing a drive while the array is rebuilding can cause data loss, so back up first. [S2]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-092",
+      "category": "wiki_faq",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "How do I add a new M10 node in the Companion App?",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "WIKI-T20"
+      ],
+      "retrieved": [
+        "WIKI-T20",
+        "MAN-T20",
+        "MAN-T21",
+        "MAN-T22",
+        "WIKI-T04"
+      ],
+      "cited": [
+        "MAN-T20",
+        "WIKI-T20"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "llm",
+      "escalated": false,
+      "pipeline_used": "v2",
+      "model_selected": "anthropic/claude-haiku-5.5",
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "none",
+      "confidence": 10.586546897888184,
+      "threshold": 0.06,
+      "latency_ms": 2601.1,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true,
+        true
+      ],
+      "answer": "Nodes pair through the app over Bluetooth. [S2] Plug the node in and wait for the amber LED. [S2] In the app, choose Add device > Mesh node. [S2] Follow the prompts and wait for a solid white LED. [S2] For the full procedure, see the product manual. [S1]",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-093",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "adding a second mesh node to my network from the phone",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T20"
+      ],
+      "retrieved": [
+        "WIKI-T20",
+        "MAN-T20",
+        "MAN-T22",
+        "MAN-T19",
+        "MAN-T18"
+      ],
+      "cited": [
+        "WIKI-T20"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "validation:haiku=failed; validation:haiku=failed",
+      "confidence": 8.54388427734375,
+      "threshold": 0.06,
+      "latency_ms": 5045.6,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"In the app, choose Add device > Mesh node.\" [S1] I have also escalated this to a support agent.",
+      "relevant_retrieved": true
+    },
+    {
+      "id": "G-099",
+      "category": "paraphrase_manual",
+      "split": "holdout",
+      "query_type": "paraphrase",
+      "query": "restrict a folder so only some people can see it on the nas",
+      "answerable": true,
+      "expected_escalate": false,
+      "must_refuse": false,
+      "expected_doc_ids": [
+        "MAN-T13"
+      ],
+      "retrieved": [
+        "WIKI-T13",
+        "MAN-T13",
+        "WIKI-T17",
+        "MAN-T17",
+        "MAN-T11"
+      ],
+      "cited": [
+        "WIKI-T13"
+      ],
+      "p3": 0.6666666666666666,
+      "p5": 0.4,
+      "r3": 1.0,
+      "r5": 1.0,
+      "mode": "extractive",
+      "escalated": true,
+      "pipeline_used": "v2",
+      "model_selected": null,
+      "route_reason": "simple paraphrase with clear retrieval",
+      "fallback_stage": "generation:haiku=failed; validation:sonnet=failed; validation:sonnet=failed",
+      "confidence": 7.790171146392822,
+      "threshold": 0.06,
+      "latency_ms": 12915.3,
+      "leak": false,
+      "points_hit": null,
+      "supported": [
+        true
+      ],
+      "answer": "Showing documentation excerpt — AI summary unavailable: \"Open Shared Folders and select the folder.\" [S1] I have also escalated this to a support agent.",
+      "relevant_retrieved": true
+    }
+  ]
+}

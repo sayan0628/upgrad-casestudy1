@@ -1,0 +1,204 @@
+{
+  "rows": [
+    {
+      "rrf_k": 10,
+      "pool": 10,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 10,
+      "pool": 10,
+      "top_k_context": 5,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 10,
+      "pool": 10,
+      "top_k_context": 8,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 10,
+      "pool": 20,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 10,
+      "pool": 20,
+      "top_k_context": 5,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 10,
+      "pool": 20,
+      "top_k_context": 8,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 30,
+      "pool": 10,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 30,
+      "pool": 10,
+      "top_k_context": 5,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 30,
+      "pool": 10,
+      "top_k_context": 8,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 30,
+      "pool": 20,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 30,
+      "pool": 20,
+      "top_k_context": 5,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 30,
+      "pool": 20,
+      "top_k_context": 8,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 60,
+      "pool": 10,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 60,
+      "pool": 10,
+      "top_k_context": 5,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 60,
+      "pool": 10,
+      "top_k_context": 8,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 60,
+      "pool": 20,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 60,
+      "pool": 20,
+      "top_k_context": 5,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 60,
+      "pool": 20,
+      "top_k_context": 8,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 100,
+      "pool": 10,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 100,
+      "pool": 10,
+      "top_k_context": 5,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 100,
+      "pool": 10,
+      "top_k_context": 8,
+      "precision_at_5": 0.5291666666666667,
+      "recall_at_5": 0.9819444444444446,
+      "n": 48
+    },
+    {
+      "rrf_k": 100,
+      "pool": 20,
+      "top_k_context": 3,
+      "precision_at_5": 0.45,
+      "recall_at_5": 0.884375,
+      "n": 48
+    },
+    {
+      "rrf_k": 100,
+      "pool": 20,
+      "top_k_context": 5,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    },
+    {
+      "rrf_k": 100,
+      "pool": 20,
+      "top_k_context": 8,
+      "precision_at_5": 0.525,
+      "recall_at_5": 0.9767361111111112,
+      "n": 48
+    }
+  ],
+  "chosen": {
+    "rrf_k": 60,
+    "bm25_top_n": 10,
+    "dense_top_n": 10,
+    "fused_top_k": 10,
+    "top_k_context": 5,
+    "rule": "within 0.01 of best recall@5: highest precision@5, then smaller pool, then smaller context, then rrf_k nearest 60"
+  }
+}

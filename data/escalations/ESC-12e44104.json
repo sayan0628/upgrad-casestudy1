@@ -1,0 +1,17 @@
+{
+  "ticket_id": "ESC-12e44104",
+  "created": "2026-12-12T06:35:48+00:00",
+  "query": "What is the serial console password for the R200?",
+  "history": [
+    "E-4021",
+    "E-4021",
+    "What is the serial console password for the R200?"
+  ],
+  "reason": "confidence 0.744 is below the threshold 0.767",
+  "pipeline": "v1",
+  "confidence": 0.7436622977256775,
+  "threshold": 0.7669,
+  "sources": [],
+  "answer_mode": "refused",
+  "answer": ""
+}

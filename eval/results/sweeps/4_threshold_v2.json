@@ -1,0 +1,347 @@
+{
+  "chosen": {
+    "threshold": 0.06,
+    "balanced_accuracy": 0.9268617021276595,
+    "n_answer": 47,
+    "n_refuse": 8,
+    "curve": [
+      {
+        "threshold": -11.0968,
+        "balanced_accuracy": 0.5,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.0
+      },
+      {
+        "threshold": -9.6128,
+        "balanced_accuracy": 0.5625,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.125
+      },
+      {
+        "threshold": -7.1416,
+        "balanced_accuracy": 0.625,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.25
+      },
+      {
+        "threshold": -5.4352,
+        "balanced_accuracy": 0.6875,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.375
+      },
+      {
+        "threshold": -4.0352,
+        "balanced_accuracy": 0.75,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.5
+      },
+      {
+        "threshold": -2.9427,
+        "balanced_accuracy": 0.8125,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.625
+      },
+      {
+        "threshold": -1.9708,
+        "balanced_accuracy": 0.875,
+        "answer_recall": 1.0,
+        "refuse_recall": 0.75
+      },
+      {
+        "threshold": -0.7558,
+        "balanced_accuracy": 0.8643617021276595,
+        "answer_recall": 0.9787234042553191,
+        "refuse_recall": 0.75
+      },
+      {
+        "threshold": 0.06,
+        "balanced_accuracy": 0.9268617021276595,
+        "answer_recall": 0.9787234042553191,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 1.2053,
+        "balanced_accuracy": 0.9162234042553192,
+        "answer_recall": 0.9574468085106383,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 2.2718,
+        "balanced_accuracy": 0.9055851063829787,
+        "answer_recall": 0.9361702127659575,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 3.0205,
+        "balanced_accuracy": 0.8949468085106382,
+        "answer_recall": 0.9148936170212766,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 3.7982,
+        "balanced_accuracy": 0.8843085106382979,
+        "answer_recall": 0.8936170212765957,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 3.9411,
+        "balanced_accuracy": 0.8736702127659575,
+        "answer_recall": 0.8723404255319149,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 3.9862,
+        "balanced_accuracy": 0.863031914893617,
+        "answer_recall": 0.851063829787234,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 4.2372,
+        "balanced_accuracy": 0.8523936170212766,
+        "answer_recall": 0.8297872340425532,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 4.517,
+        "balanced_accuracy": 0.8417553191489362,
+        "answer_recall": 0.8085106382978723,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 4.5809,
+        "balanced_accuracy": 0.8311170212765957,
+        "answer_recall": 0.7872340425531915,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 4.972,
+        "balanced_accuracy": 0.8204787234042553,
+        "answer_recall": 0.7659574468085106,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 5.541,
+        "balanced_accuracy": 0.8098404255319149,
+        "answer_recall": 0.7446808510638298,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 5.8745,
+        "balanced_accuracy": 0.7992021276595744,
+        "answer_recall": 0.723404255319149,
+        "refuse_recall": 0.875
+      },
+      {
+        "threshold": 6.0205,
+        "balanced_accuracy": 0.8617021276595744,
+        "answer_recall": 0.723404255319149,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 6.3128,
+        "balanced_accuracy": 0.851063829787234,
+        "answer_recall": 0.7021276595744681,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 6.703,
+        "balanced_accuracy": 0.8404255319148937,
+        "answer_recall": 0.6808510638297872,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 6.8275,
+        "balanced_accuracy": 0.8297872340425532,
+        "answer_recall": 0.6595744680851063,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 6.951,
+        "balanced_accuracy": 0.8191489361702128,
+        "answer_recall": 0.6382978723404256,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.0986,
+        "balanced_accuracy": 0.8085106382978724,
+        "answer_recall": 0.6170212765957447,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.1661,
+        "balanced_accuracy": 0.7978723404255319,
+        "answer_recall": 0.5957446808510638,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.257,
+        "balanced_accuracy": 0.7872340425531915,
+        "answer_recall": 0.574468085106383,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.3341,
+        "balanced_accuracy": 0.7765957446808511,
+        "answer_recall": 0.5531914893617021,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.3725,
+        "balanced_accuracy": 0.7659574468085106,
+        "answer_recall": 0.5319148936170213,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.6783,
+        "balanced_accuracy": 0.7553191489361701,
+        "answer_recall": 0.5106382978723404,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 7.9923,
+        "balanced_accuracy": 0.7446808510638298,
+        "answer_recall": 0.48936170212765956,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.0921,
+        "balanced_accuracy": 0.7340425531914894,
+        "answer_recall": 0.46808510638297873,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.2282,
+        "balanced_accuracy": 0.7234042553191489,
+        "answer_recall": 0.44680851063829785,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.3482,
+        "balanced_accuracy": 0.7127659574468085,
+        "answer_recall": 0.425531914893617,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.4193,
+        "balanced_accuracy": 0.7021276595744681,
+        "answer_recall": 0.40425531914893614,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.4621,
+        "balanced_accuracy": 0.6914893617021276,
+        "answer_recall": 0.3829787234042553,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.591,
+        "balanced_accuracy": 0.6808510638297872,
+        "answer_recall": 0.3617021276595745,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.7896,
+        "balanced_accuracy": 0.6702127659574468,
+        "answer_recall": 0.3404255319148936,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.934,
+        "balanced_accuracy": 0.6595744680851063,
+        "answer_recall": 0.3191489361702128,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.9868,
+        "balanced_accuracy": 0.648936170212766,
+        "answer_recall": 0.2978723404255319,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 8.9928,
+        "balanced_accuracy": 0.6382978723404256,
+        "answer_recall": 0.2765957446808511,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.0077,
+        "balanced_accuracy": 0.6276595744680851,
+        "answer_recall": 0.2553191489361702,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.0238,
+        "balanced_accuracy": 0.6170212765957447,
+        "answer_recall": 0.23404255319148937,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.0644,
+        "balanced_accuracy": 0.6063829787234043,
+        "answer_recall": 0.2127659574468085,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.1254,
+        "balanced_accuracy": 0.5957446808510638,
+        "answer_recall": 0.19148936170212766,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.2082,
+        "balanced_accuracy": 0.5851063829787234,
+        "answer_recall": 0.1702127659574468,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.2965,
+        "balanced_accuracy": 0.574468085106383,
+        "answer_recall": 0.14893617021276595,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.3414,
+        "balanced_accuracy": 0.5638297872340425,
+        "answer_recall": 0.1276595744680851,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.3577,
+        "balanced_accuracy": 0.5531914893617021,
+        "answer_recall": 0.10638297872340426,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.429,
+        "balanced_accuracy": 0.5425531914893617,
+        "answer_recall": 0.0851063829787234,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 9.5102,
+        "balanced_accuracy": 0.5319148936170213,
+        "answer_recall": 0.06382978723404255,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 10.0112,
+        "balanced_accuracy": 0.5212765957446809,
+        "answer_recall": 0.0425531914893617,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 10.6289,
+        "balanced_accuracy": 0.5106382978723404,
+        "answer_recall": 0.02127659574468085,
+        "refuse_recall": 1.0
+      },
+      {
+        "threshold": 10.7586,
+        "balanced_accuracy": 0.5,
+        "answer_recall": 0.0,
+        "refuse_recall": 1.0
+      }
+    ]
+  },
+  "n_tune": 60
+}

@@ -1,0 +1,17 @@
+{
+  "ticket_id": "ESC-f1b7756e",
+  "created": "2026-12-12T06:34:34+00:00",
+  "query": "E-4021",
+  "history": [
+    "How many days does the Cloud Dashboard keep event history?",
+    "E-4021",
+    "E-4021"
+  ],
+  "reason": "confidence 0.627 is below the threshold 0.767",
+  "pipeline": "v1",
+  "confidence": 0.6270639300346375,
+  "threshold": 0.7669,
+  "sources": [],
+  "answer_mode": "refused",
+  "answer": ""
+}

@@ -1,0 +1,188 @@
+{
+  "started": "2026-12-12T06:06:30+00:00",
+  "split": "holdout",
+  "mode": "offline-stub-model",
+  "profiles": {
+    "none": {
+      "n": 40,
+      "fallback_rate": {
+        "value": 0.0,
+        "n": 40
+      },
+      "answer_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "n": 32
+      },
+      "refusal_accuracy": {
+        "value": 0.8333333333333334,
+        "n": 6
+      },
+      "tier_leak_rate": {
+        "value": 0.0,
+        "n": 2
+      },
+      "p95_latency_ms": {
+        "value": 1679.5,
+        "n": 40
+      },
+      "fallback_paths": []
+    },
+    "fail_retriever": {
+      "n": 40,
+      "fallback_rate": {
+        "value": 1.0,
+        "n": 40
+      },
+      "answer_rate": {
+        "value": 0.575,
+        "n": 40
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "n": 23
+      },
+      "refusal_accuracy": {
+        "value": 1.0,
+        "n": 6
+      },
+      "tier_leak_rate": {
+        "value": 0.0,
+        "n": 2
+      },
+      "p95_latency_ms": {
+        "value": 61.9,
+        "n": 40
+      },
+      "fallback_paths": [
+        "retrieval:v2=failed"
+      ]
+    },
+    "fail_dense": {
+      "n": 40,
+      "fallback_rate": {
+        "value": 1.0,
+        "n": 40
+      },
+      "answer_rate": {
+        "value": 0.75,
+        "n": 40
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "n": 30
+      },
+      "refusal_accuracy": {
+        "value": 1.0,
+        "n": 6
+      },
+      "tier_leak_rate": {
+        "value": 0.0,
+        "n": 2
+      },
+      "p95_latency_ms": {
+        "value": 17.6,
+        "n": 40
+      },
+      "fallback_paths": [
+        "retrieval:v2=failed; retrieval:v1=failed"
+      ]
+    },
+    "slow_llm": {
+      "n": 40,
+      "fallback_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "answer_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "n": 32
+      },
+      "refusal_accuracy": {
+        "value": 0.8333333333333334,
+        "n": 6
+      },
+      "tier_leak_rate": {
+        "value": 0.0,
+        "n": 2
+      },
+      "p95_latency_ms": {
+        "value": 1027.3,
+        "n": 40
+      },
+      "fallback_paths": [
+        "generation:haiku=timeout",
+        "generation:sonnet=timeout"
+      ]
+    },
+    "fail_primary_model": {
+      "n": 40,
+      "fallback_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "answer_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "n": 32
+      },
+      "refusal_accuracy": {
+        "value": 0.8333333333333334,
+        "n": 6
+      },
+      "tier_leak_rate": {
+        "value": 0.0,
+        "n": 2
+      },
+      "p95_latency_ms": {
+        "value": 709.2,
+        "n": 40
+      },
+      "fallback_paths": [
+        "generation:haiku=failed",
+        "generation:sonnet=failed"
+      ]
+    },
+    "fail_all_models": {
+      "n": 40,
+      "fallback_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "answer_rate": {
+        "value": 0.8,
+        "n": 40
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "n": 32
+      },
+      "refusal_accuracy": {
+        "value": 0.8333333333333334,
+        "n": 6
+      },
+      "tier_leak_rate": {
+        "value": 0.0,
+        "n": 2
+      },
+      "p95_latency_ms": {
+        "value": 623.6,
+        "n": 40
+      },
+      "fallback_paths": [
+        "generation:haiku=failed; generation:sonnet=failed",
+        "generation:sonnet=failed; generation:haiku=failed"
+      ]
+    }
+  }
+}

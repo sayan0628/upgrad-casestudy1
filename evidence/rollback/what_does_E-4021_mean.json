@@ -1,0 +1,93 @@
+{
+  "query": "what does E-4021 mean",
+  "versions": {
+    "v2": {
+      "pipeline_used": "v2",
+      "passed_gate": true,
+      "confidence": 3.8952479362487793,
+      "threshold": 0.06,
+      "notes": [],
+      "sources": [
+        {
+          "doc_id": "MAN-T01",
+          "score": 3.8952,
+          "version": "v2.3",
+          "published_date": "2024-09-04",
+          "promoted": false
+        },
+        {
+          "doc_id": "TKT-T01-2",
+          "score": 3.4236,
+          "version": "v2.3",
+          "published_date": "2025-06-05",
+          "promoted": false
+        },
+        {
+          "doc_id": "TKT-T01",
+          "score": 3.2068,
+          "version": "v2.3",
+          "published_date": "2025-04-05",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T01",
+          "score": 2.7317,
+          "version": "n/a",
+          "published_date": "2024-09-06",
+          "promoted": false
+        },
+        {
+          "doc_id": "TKT-T02",
+          "score": 2.4673,
+          "version": "v2.3",
+          "published_date": "2025-04-09",
+          "promoted": false
+        }
+      ]
+    },
+    "v1": {
+      "pipeline_used": "v1",
+      "passed_gate": false,
+      "confidence": 0.647055447101593,
+      "threshold": 0.7669,
+      "notes": [],
+      "sources": [
+        {
+          "doc_id": "MAN-T01",
+          "score": 0.6471,
+          "version": "v2.3",
+          "published_date": "2024-09-04",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T28",
+          "score": 0.6357,
+          "version": "v5.2",
+          "published_date": "2024-11-24",
+          "promoted": false
+        },
+        {
+          "doc_id": "WIKI-T01",
+          "score": 0.6245,
+          "version": "n/a",
+          "published_date": "2024-09-06",
+          "promoted": false
+        },
+        {
+          "doc_id": "TKT-T02",
+          "score": 0.618,
+          "version": "v2.3",
+          "published_date": "2025-04-09",
+          "promoted": false
+        },
+        {
+          "doc_id": "MAN-T02",
+          "score": 0.612,
+          "version": "v2.3",
+          "published_date": "2024-09-07",
+          "promoted": false
+        }
+      ]
+    }
+  }
+}

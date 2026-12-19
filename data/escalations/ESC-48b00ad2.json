@@ -1,0 +1,17 @@
+{
+  "ticket_id": "ESC-48b00ad2",
+  "created": "2026-12-12T06:45:19+00:00",
+  "query": "Can I give my guest access to the Wi-Fi?",
+  "history": [
+    "Can I give my guest access to the Wi-Fi?"
+  ],
+  "reason": "generation unavailable",
+  "pipeline": "v1",
+  "confidence": 0.7820447683334351,
+  "threshold": 0.7669,
+  "sources": [
+    "WIKI-T08"
+  ],
+  "answer_mode": "extractive",
+  "answer": "Showing documentation excerpt — AI summary unavailable: \"Guest networks are isolated from the main LAN.\" [S1]"
+}

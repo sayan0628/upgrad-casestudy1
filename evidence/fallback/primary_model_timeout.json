@@ -1,0 +1,49 @@
+{
+  "mode": "live-openrouter",
+  "query": "what does E-4021 mean",
+  "chaos": [
+    "slow_llm"
+  ],
+  "answer_mode": "llm",
+  "answer": "Error E-4021 means the WAN link is down: the WAN port reports no physical link to the modem or ONT. [S1, S4] To fix it, first check that the Ethernet cable from the modem is in the port labelled WAN. [S1, S4] Next, power-cycle the modem and wait 60 seconds. [S1, S4] If the WAN LED stays off, replace the Ethernet cable. [S1, S4] If E-4021 is still shown after 5 minutes, contact support with the serial number. [S1, S4] In previous tickets with this error, replacing the cable from the modem to the WAN port and power-cycling the modem restored the WAN link. [S2, S3]",
+  "pipeline_used": "v2",
+  "model_selected": "anthropic/claude-sonnet-5.5",
+  "fallback_stage": "generation:haiku=timeout",
+  "escalated": false,
+  "citations": [
+    "MAN-T01",
+    "WIKI-T01",
+    "TKT-T01-2",
+    "TKT-T01"
+  ],
+  "trace": [
+    {
+      "stage": "retrieval",
+      "step": "v2",
+      "status": "ok",
+      "detail": "",
+      "ms": 518.6809590004486
+    },
+    {
+      "stage": "router",
+      "step": "haiku",
+      "status": "ok",
+      "detail": "literal lookup of an error code, SKU or version",
+      "ms": 0.0
+    },
+    {
+      "stage": "generation",
+      "step": "haiku",
+      "status": "timeout",
+      "detail": "simulated timeout from haiku",
+      "ms": 0.45139399935578695
+    },
+    {
+      "stage": "generation",
+      "step": "sonnet",
+      "status": "ok",
+      "detail": "",
+      "ms": 2464.65580199947
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "top_k": 3,
+      "similarity_cutoff": 0.0,
+      "precision_at_5": 0.4166666666666667,
+      "recall_at_5": 0.8288194444444444,
+      "n": 48
+    },
+    {
+      "top_k": 3,
+      "similarity_cutoff": 0.3,
+      "precision_at_5": 0.4166666666666667,
+      "recall_at_5": 0.8288194444444444,
+      "n": 48
+    },
+    {
+      "top_k": 3,
+      "similarity_cutoff": 0.45,
+      "precision_at_5": 0.4166666666666667,
+      "recall_at_5": 0.8288194444444444,
+      "n": 48
+    },
+    {
+      "top_k": 5,
+      "similarity_cutoff": 0.0,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 5,
+      "similarity_cutoff": 0.3,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 5,
+      "similarity_cutoff": 0.45,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 8,
+      "similarity_cutoff": 0.0,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 8,
+      "similarity_cutoff": 0.3,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 8,
+      "similarity_cutoff": 0.45,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 10,
+      "similarity_cutoff": 0.0,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 10,
+      "similarity_cutoff": 0.3,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    },
+    {
+      "top_k": 10,
+      "similarity_cutoff": 0.45,
+      "precision_at_5": 0.5166666666666666,
+      "recall_at_5": 0.9732638888888889,
+      "n": 48
+    }
+  ],
+  "chosen": {
+    "top_k_context": 5,
+    "similarity_cutoff": 0.0,
+    "rule": "smallest k whose recall@5 is within 0.01 of the best; then precision; then lower cutoff"
+  }
+}

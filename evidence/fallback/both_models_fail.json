@@ -1,0 +1,46 @@
+{
+  "mode": "live-openrouter",
+  "query": "what does E-4021 mean",
+  "chaos": [
+    "fail_all_models"
+  ],
+  "answer_mode": "extractive",
+  "answer": "Showing documentation excerpt — AI summary unavailable: \"If E-4021 is still shown after 5 minutes, contact support with the serial number.\" [S1] I have also escalated this to a support agent.",
+  "pipeline_used": "v2",
+  "model_selected": null,
+  "fallback_stage": "generation:haiku=failed; generation:sonnet=failed",
+  "escalated": true,
+  "citations": [
+    "MAN-T01"
+  ],
+  "trace": [
+    {
+      "stage": "retrieval",
+      "step": "v2",
+      "status": "ok",
+      "detail": "",
+      "ms": 612.4249180002153
+    },
+    {
+      "stage": "router",
+      "step": "haiku",
+      "status": "ok",
+      "detail": "literal lookup of an error code, SKU or version",
+      "ms": 0.0
+    },
+    {
+      "stage": "generation",
+      "step": "haiku",
+      "status": "failed",
+      "detail": "SimulatedFailure: simulated error from haiku",
+      "ms": 0.5037900000388618
+    },
+    {
+      "stage": "generation",
+      "step": "sonnet",
+      "status": "failed",
+      "detail": "SimulatedFailure: simulated error from sonnet",
+      "ms": 0.6470879998232704
+    }
+  ]
+}

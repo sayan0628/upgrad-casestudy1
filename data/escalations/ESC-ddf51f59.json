@@ -1,0 +1,15 @@
+{
+  "ticket_id": "ESC-ddf51f59",
+  "created": "2026-12-12T05:56:11+00:00",
+  "query": "what does E-4021 mean",
+  "history": [],
+  "reason": "generation unavailable",
+  "pipeline": "v2",
+  "confidence": 3.8952479362487793,
+  "threshold": 0.06,
+  "sources": [
+    "MAN-T01"
+  ],
+  "answer_mode": "extractive",
+  "answer": "Showing documentation excerpt — AI summary unavailable: \"If E-4021 is still shown after 5 minutes, contact support with the serial number.\" [S1]"
+}

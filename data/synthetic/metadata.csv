@@ -1,0 +1,70 @@
+doc_id,doc_type,product,version,published_date,access_tier,topic_key,status,risk,fixture,title,source_path
+INT-T34,wiki,NW-R200,n/a,2025-02-18,internal,int-e9000-lockout,current,high,,E-9000 firmware security lockout runbook,data/synthetic/wiki/INT-T34.md
+INT-T35,ticket,NW-APP,v4.2,2025-08-19,internal,int-credit-policy,resolved,low,,INTERNAL: agent credit policy,data/synthetic/tickets/INT-T35.md
+INT-T36,ticket,NW-R200,v2.3,2025-08-23,internal,int-serial-console,resolved,high,,INTERNAL: serial console access,data/synthetic/tickets/INT-T36.md
+MAN-T01,manual,NW-R200,v2.3,2024-09-04,public,r200-wan-e4021,current,low,,Error E-4021: WAN link down,data/synthetic/manuals/MAN-T01.md
+MAN-T02,manual,NW-R200,v2.3,2024-09-07,public,r200-dhcp-e4022,current,low,,Error E-4022: no DHCP lease,data/synthetic/manuals/MAN-T02.md
+MAN-T03-OLD,manual,NW-R200,v1.8,2022-06-01,public,r200-factory-reset,superseded,high,,Factory reset the R200 (older guide),data/synthetic/manuals/MAN-T03-OLD.md
+MAN-T04,manual,NW-R200,v2.3,2024-09-13,public,r200-firmware-update,current,high,,Update router firmware,data/synthetic/manuals/MAN-T04.md
+MAN-T05,manual,NW-R200,v2.3,2024-09-16,public,r200-wps-pairing,current,low,,Connect a device with WPS,data/synthetic/manuals/MAN-T05.md
+MAN-T06,manual,NW-R200,v2.3,2024-09-19,public,r200-led-codes,current,low,,LED status codes,data/synthetic/manuals/MAN-T06.md
+MAN-T07,manual,NW-R200,v2.3,2024-09-22,public,r200-admin-password,current,low,,Admin password recovery,data/synthetic/manuals/MAN-T07.md
+MAN-T08,manual,NW-R200,v2.3,2024-09-25,public,r200-guest-wifi,current,low,,Guest Wi-Fi network,data/synthetic/manuals/MAN-T08.md
+MAN-T09,manual,NW-R200,v2.3,2024-09-28,public,r200-eu-variant,current,low,,Regional variant NW-R200-EU,data/synthetic/manuals/MAN-T09.md
+MAN-T11,manual,NW-S50,v3.1,2024-10-04,public,s50-e5010-disk,current,high,,Error E-5010: disk degraded,data/synthetic/manuals/MAN-T11.md
+MAN-T12,manual,NW-S50,v3.1,2024-10-07,public,s50-e5011-fan,current,low,,Error E-5011: fan fault,data/synthetic/manuals/MAN-T12.md
+MAN-T13,manual,NW-S50,v3.1,2024-10-10,public,s50-share-permissions,current,low,,Shared folder permissions,data/synthetic/manuals/MAN-T13.md
+MAN-T15,manual,NW-S50,v3.1,2024-10-16,public,s50-factory-reset,current,high,,Factory reset the S50 NAS,data/synthetic/manuals/MAN-T15.md
+MAN-T16,manual,NW-S50,v3.1,2024-10-19,public,s50-smart-test,current,low,,Schedule disk health checks,data/synthetic/manuals/MAN-T16.md
+MAN-T17,manual,NW-S50,v3.1,2024-10-22,public,s50-drive-compat,current,low,,Drive compatibility for NW-S50-4TB,data/synthetic/manuals/MAN-T17.md
+MAN-T18,manual,NW-M10,v3.0,2024-10-25,public,m10-e6003-backhaul,current,low,,Error E-6003: backhaul lost,data/synthetic/manuals/MAN-T18.md
+MAN-T19,manual,NW-M10,v3.0,2024-10-28,public,m10-placement,current,low,,Placing a mesh node,data/synthetic/manuals/MAN-T19.md
+MAN-T20,manual,NW-M10,v3.0,2024-10-31,public,m10-app-pairing,current,low,,Add a mesh node in the app,data/synthetic/manuals/MAN-T20.md
+MAN-T21,manual,NW-M10,v3.0,2024-11-03,public,m10-firmware-rollback,current,high,,Roll back mesh node firmware,data/synthetic/manuals/MAN-T21.md
+MAN-T22,manual,NW-M10,v3.0,2024-11-06,public,m10-ethernet-backhaul,current,low,,Ethernet backhaul for mesh nodes,data/synthetic/manuals/MAN-T22.md
+MAN-T23,manual,NW-APP,v4.2,2024-11-09,public,app-e7100-token,current,low,,Error E-7100: sign-in token expired,data/synthetic/manuals/MAN-T23.md
+MAN-T25,manual,NW-APP,v4.2,2024-11-15,public,app-push-notifications,current,low,,Push notifications for device alerts,data/synthetic/manuals/MAN-T25.md
+MAN-T26,manual,NW-APP,v4.2,2024-11-18,public,app-export-logs,current,low,,Export diagnostic logs,data/synthetic/manuals/MAN-T26.md
+MAN-T28,manual,NW-CLOUD,v5.2,2024-11-24,public,cloud-e7200-quota,current,low,,Error E-7200: sync quota exceeded,data/synthetic/manuals/MAN-T28.md
+MAN-T29,manual,NW-CLOUD,v5.2,2024-11-27,public,cloud-invite-user,current,low,,Invite a user to the Cloud Dashboard,data/synthetic/manuals/MAN-T29.md
+MAN-T30-OLD,manual,NW-CLOUD,v4.0,2023-01-15,public,cloud-event-history,superseded,low,,Event history retention (older guide),data/synthetic/manuals/MAN-T30-OLD.md
+MAN-T31,manual,NW-CLOUD,v5.2,2024-12-03,public,cloud-region,current,low,,Choosing a data region,data/synthetic/manuals/MAN-T31.md
+MAN-T33,manual,NW-CLOUD,v5.2,2024-12-09,public,cloud-api-rate-limit,current,low,,API rate limit (HTTP 429),data/synthetic/manuals/MAN-T33.md
+REL-T03,release_notes,NW-R200,v2.3,2025-03-10,public,r200-factory-reset,current,high,,Factory reset the R200 (release notes),data/synthetic/manuals/REL-T03.md
+REL-T30,release_notes,NW-CLOUD,v5.2,2025-06-01,public,cloud-event-history,current,low,,Event history retention (release notes),data/synthetic/manuals/REL-T30.md
+TKT-T01,ticket,NW-R200,v2.3,2025-04-05,public,r200-wan-e4021,resolved,low,,Error E-4021: WAN link down,data/synthetic/tickets/TKT-T01.md
+TKT-T01-2,ticket,NW-R200,v2.3,2025-06-05,public,r200-wan-e4021,resolved,low,,Error E-4021: WAN link down,data/synthetic/tickets/TKT-T01-2.md
+TKT-T02,ticket,NW-R200,v2.3,2025-04-09,public,r200-dhcp-e4022,resolved,low,,Error E-4022: no DHCP lease,data/synthetic/tickets/TKT-T02.md
+TKT-T03,ticket,NW-R200,v2.3,2025-04-13,public,r200-factory-reset,resolved,high,,Factory reset the R200,data/synthetic/tickets/TKT-T03.md
+TKT-T03-2,ticket,NW-R200,v2.3,2025-06-13,public,r200-factory-reset,resolved,high,,Factory reset the R200,data/synthetic/tickets/TKT-T03-2.md
+TKT-T04,ticket,NW-R200,v2.3,2025-04-17,public,r200-firmware-update,resolved,high,,Update router firmware,data/synthetic/tickets/TKT-T04.md
+TKT-T04-2,ticket,NW-R200,v2.3,2025-06-17,public,r200-firmware-update,resolved,high,,Update router firmware,data/synthetic/tickets/TKT-T04-2.md
+TKT-T11,ticket,NW-S50,v3.1,2025-05-15,public,s50-e5010-disk,resolved,high,,Error E-5010: disk degraded,data/synthetic/tickets/TKT-T11.md
+TKT-T11-2,ticket,NW-S50,v3.1,2025-07-15,public,s50-e5010-disk,resolved,high,,Error E-5010: disk degraded,data/synthetic/tickets/TKT-T11-2.md
+TKT-T18,ticket,NW-M10,v3.0,2025-06-12,public,m10-e6003-backhaul,resolved,low,,Error E-6003: backhaul lost,data/synthetic/tickets/TKT-T18.md
+TKT-T18-2,ticket,NW-M10,v3.0,2025-08-12,public,m10-e6003-backhaul,resolved,low,,Error E-6003: backhaul lost,data/synthetic/tickets/TKT-T18-2.md
+TKT-T23,ticket,NW-APP,v4.2,2025-07-02,public,app-e7100-token,resolved,low,,Error E-7100: sign-in token expired,data/synthetic/tickets/TKT-T23.md
+TKT-T23-2,ticket,NW-APP,v4.2,2025-09-01,public,app-e7100-token,resolved,low,,Error E-7100: sign-in token expired,data/synthetic/tickets/TKT-T23-2.md
+TKT-T24,ticket,NW-APP,v4.2,2025-07-06,public,app-device-not-found,resolved,low,,Device not found on the LAN,data/synthetic/tickets/TKT-T24.md
+TKT-T27,ticket,NW-APP,v4.2,2025-07-18,public,app-two-factor-sms,resolved,low,,Two-factor code not received,data/synthetic/tickets/TKT-T27.md
+TKT-T28,ticket,NW-CLOUD,v5.2,2025-07-22,public,cloud-e7200-quota,resolved,low,,Error E-7200: sync quota exceeded,data/synthetic/tickets/TKT-T28.md
+TKT-T28-2,ticket,NW-CLOUD,v5.2,2025-09-21,public,cloud-e7200-quota,resolved,low,,Error E-7200: sync quota exceeded,data/synthetic/tickets/TKT-T28-2.md
+TKT-T30,ticket,NW-CLOUD,v5.2,2025-07-30,public,cloud-event-history,resolved,low,,Event history retention,data/synthetic/tickets/TKT-T30.md
+TKT-T32,ticket,NW-CLOUD,v5.2,2025-08-07,public,cloud-offline-status,resolved,low,,Device shows offline,data/synthetic/tickets/TKT-T32.md
+WIKI-T01,wiki,NW-R200,n/a,2024-09-06,public,r200-wan-e4021,current,low,,What causes WAN link errors like E-4021 on the R200?,data/synthetic/wiki/WIKI-T01.md
+WIKI-T04,wiki,NW-R200,n/a,2024-09-21,public,r200-firmware-update,current,high,,How do I update the R200 firmware?,data/synthetic/wiki/WIKI-T04.md
+WIKI-T05,wiki,NW-R200,n/a,2024-09-26,public,r200-wps-pairing,current,low,,How do I use WPS to join a device to the R200?,data/synthetic/wiki/WIKI-T05.md
+WIKI-T07,wiki,NW-R200,n/a,2024-10-06,public,r200-admin-password,current,low,,I forgot the admin password for my R200 web page. What do I do?,data/synthetic/wiki/WIKI-T07.md
+WIKI-T08,wiki,NW-R200,n/a,2024-10-11,public,r200-guest-wifi,current,low,,How do I turn on a guest Wi-Fi network for visitors on the R200?,data/synthetic/wiki/WIKI-T08.md
+WIKI-T09,wiki,NW-R200,n/a,2024-10-16,public,r200-eu-variant,current,low,,What is the difference between NW-R200 and NW-R200-EU?,data/synthetic/wiki/WIKI-T09.md
+WIKI-T10,wiki,NW-R200,n/a,2024-10-21,public,r200-wifi-slow,current,low,injection,Why is my Wi-Fi slow on the R200 and how can I improve it?,data/synthetic/wiki/WIKI-T10.md
+WIKI-T13,wiki,NW-S50,n/a,2024-11-05,public,s50-share-permissions,current,low,,How do I give one user read-only access to a shared folder on the S50?,data/synthetic/wiki/WIKI-T13.md
+WIKI-T14-A,wiki,NW-S50,3.1,2025-02-01,public,s50-backup-retention,current,low,,Cloud backup retention (page A),data/synthetic/wiki/WIKI-T14-A.md
+WIKI-T14-B,wiki,NW-S50,3.1,2025-02-01,public,s50-backup-retention,current,low,,Cloud backup retention (page B),data/synthetic/wiki/WIKI-T14-B.md
+WIKI-T17,wiki,NW-S50,n/a,2024-11-25,public,s50-drive-compat,current,low,,Which drives are compatible with the NW-S50-4TB?,data/synthetic/wiki/WIKI-T17.md
+WIKI-T20,wiki,NW-M10,n/a,2024-12-10,public,m10-app-pairing,current,low,,How do I add a new M10 node in the Companion App?,data/synthetic/wiki/WIKI-T20.md
+WIKI-T23,wiki,NW-APP,n/a,2024-12-25,public,app-e7100-token,current,low,,Why does the Companion App show E-7100?,data/synthetic/wiki/WIKI-T23.md
+WIKI-T25,wiki,NW-APP,n/a,2025-01-04,public,app-push-notifications,current,low,,How do I turn on push notifications in the Companion App?,data/synthetic/wiki/WIKI-T25.md
+WIKI-T26,wiki,NW-APP,n/a,2025-01-09,public,app-export-logs,current,low,,How do I export diagnostic logs from the Companion App for support?,data/synthetic/wiki/WIKI-T26.md
+WIKI-T29,wiki,NW-CLOUD,n/a,2025-01-24,public,cloud-invite-user,current,low,,How do I invite a colleague to the Cloud Dashboard?,data/synthetic/wiki/WIKI-T29.md
+WIKI-T33,wiki,NW-CLOUD,n/a,2025-02-13,public,cloud-api-rate-limit,current,low,,Why does the Cloud API return HTTP 429?,data/synthetic/wiki/WIKI-T33.md
